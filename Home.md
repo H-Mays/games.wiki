@@ -15,8 +15,10 @@ Welcome to the ‘games’ wiki!
 * state diagram:  
 ![2048 state diagram](https://dn-anything-about-doc.qbox.me/document-uid8834labid1172timestamp1468333673772.png/wm)  
 
-### 1.2 Interests and tricks
-1.2.1 **PROBLEM: less code for checking and moving in _different directions_**
+### 1.2 Interests and tricks  
+
+1.2.1 **PROBLEM: less code for checking and moving in _different directions_**  
+
 * trick 1:  dictionary for lambda functions  
 ```
 state2func = dict({  
@@ -33,7 +35,7 @@ moves['right'] = lambda field: invert(moves['left'](invert(field)))
 moves['up'] = lambda field: (moves['left'](field.T)).T  
 moves['down'] = lambda field: (moves['right'](field.T)).T
 ```   
-
+  
 * trick 2:  define matrix 'transpose' and 'inverse'(horizontally) operation, the combination of which is equivalent to four direction operations. And thus I use numpy array for convinience.  
 ```
 def invert(field):  
@@ -42,8 +44,11 @@ def transpose(field):
     return field.T  
 ```  
 
-1.2.2 **Other tricks**  
-* zip (in-built): find one-to-one correspondance between elements in different list  
+1.2.2 **Other tricks**   
+
+* zip (in-built)  
+
+find a one-to-one correspondence between elements in different lists  
 
 l1: e11(key1) e12(key2) e13(key3)  
 l2: e21(val1) e22(val2) e23(val3)  
@@ -55,27 +60,30 @@ l2: e21(val1) e22(val2) e23(val3)
 `ch2action = dict(zip(chs, actions * 2))`  
 
 * curse (import curses): screen input and output control, equal to curse in C    
-`curses.wapper(main) means use a standard screen `stdscr` as an input of the main func.
+
+`curses.wapper(main)` means use a standard screen `stdscr` as an input of the main func.
 ```
 stdscr.clear() # clear the screen
 stdscr.getch() # get char
 stdscr.addstr(string) # show string
 ```  
 
-* `ord(ch)` : getting ascii code for a char  
+* ord (in-built)  
 
-* **choice**
+`ord(ch)` : getting ascii code for a char  
+
+* **choice**  
 `choice(list)` : choose one item randomly  
 eg: 
 ```
 (i, j) = choice([(i, j) for i in range(self.width) for j in range(self.width) if (self.field[i][j] == 0)])
 ```  
 
-* **any**  
+* **any**   
 `any(list)` : logic any for a list of True or False
 eg: `any(any(item >= self.win_num for item in row) for row in self.field)`  
 
-* **format**:  
+* **format**  
 eg: `'strleft{:^5}strright'.format(num)` where `^` means centered(align), `5` means width  
 
 syntax:  
