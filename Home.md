@@ -46,16 +46,51 @@ def transpose(field):
 
 #### 1.2.2 Other tricks   
 
-* **zip** (in-built)  
+* **zip** (in-built) _amazing!!!_  
 
 find a one-to-one correspondence between elements in different lists  
 l1: e11(key1) e12(key2) e13(key3)  
 l2: e21(val1) e22(val2) e23(val3)  
 
-`zip(list1, list2, ..)` means `[tuple(list1_el1, list2_el1), tuple(el2, el2), ...]`  
-
+`zipped = zip(l1, l2) = zip([e11, e12, ..], [e21, e22, ..], ...)`  
+means `[tuple(e11, e21), tuple(e12, e22), ...]`   
 `dict(zip(lists))` means `{l1_el1: l2_el1, l1_el2: l2_le2, ...}`  
 
+`to_zip` <=> \t`iter(s)` <=> `[e11, e12], [e21, e22]`  
+`zipped=zip(to_zip)` <=> \t`[iter(s)]` <=> `[(e11, e21), (e12, e22)]`   
+`*zipped` <=> \t`iter(s)` <=> `[e11, e21], [e21, e22]`  
+`zip(*zipped)` <=> \t`[iter(s)]` <=> `[(e11, e12), (e21, e22)]`  
+`zip(*zipped*n)` <=> \t`[iter*n for iter in iters]` <=> `[(e11,e12,e11,e12,...),(e21,e22,e21,e22,...)]`  
+
+eg:    
+```
+>>> zip1 = zip([1,2],[3,4]) # 
+[(1, 3), (2, 4)]
+>>> zip2 = zip(*[(1,2),(3,4)]) #
+[(1, 3), (2, 4)]
+```    
+eg:  
+`zip` inverse funcion (similar to tranpositation)
+```
+>>> zipped = zip([1,2],[3,4])
+>>> zipped
+[(1, 3), (2, 4)]
+>>> zip(*zipped)
+[(1, 2), (3, 4)]
+```  
+
+eg:  `zip(*[iter(s)]*n)` -- One interesting usage, to repeat the _same_ iterator `n` times.  
+```
+>>> zipped = zip([1,2],[3,4])
+>>> zipped
+[(1, 3), (2, 4)]
+>>> zip(*zipped*3)
+[(1, 2, 1, 2, 1, 2), (3, 4, 3, 4, 3, 4)]
+>>> zipped = zip([1])
+>>> zip(*zipped*3)
+[(1, 1, 1)]
+```  
+eg:  
 `ch2action = dict(zip(chs, actions * 2))`  
 
 * **curse** (import curses): screen input and output control, equal to curse in C    
