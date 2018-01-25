@@ -19,23 +19,23 @@ state diagram:
 ### interests and tricks
 **PROBLEM: less code for checking and moving in _different directions_**
 * trick 1:  dictionary for lambda functions  
-`state2func = dict({
-    'game': game,
-    'win' : lambda: not_game('win'),
-    'lose': lambda: not_game('lose'),
-    'init': init
+`state2func = dict({  
+    'game': game,  
+    'win' : lambda: not_game('win'),  
+    'lose': lambda: not_game('lose'),  
+    'init': init  
 })`  
-`moves = {}
-moves['left'] = lambda field: np.array([move_left(row) for row in field])
-moves['right'] = lambda field: invert(moves['left'](invert(field)))
-moves['up'] = lambda field: (moves['left'](field.T)).T
-moves['down'] = lambda field: (moves['right'](field.T)).T`  
+`moves = {}  
+moves['left'] = lambda field: np.array([move_left(row) for row in field])  
+moves['right'] = lambda field: invert(moves['left'](invert(field)))  
+moves['up'] = lambda field: (moves['left'](field.T)).T  
+moves['down'] = lambda field: (moves['right'](field.T)).T`   
 * trick 2:  define matrix 'transpose' and 'inverse'(horizontally) operation, the combination of which is equivalent to four direction operations. And thus I use numpy array for convinience.  
-`def invert(field):
-    return np.array([row[::-1] for row in field])
-def transpose(field):
-    return field.T
-`   
+```def invert(field):  
+    return np.array([row[::-1] for row in field])  
+def transpose(field):  
+    return field.T  
+```  
 
 **Other tricks**  
 * zip (in-built): find one-to-one correspondance between elements in different list  
