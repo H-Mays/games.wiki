@@ -17,9 +17,9 @@ Welcome to the ‘games’ wiki!
 
 ### 1.2 Interests and tricks  
 
-1.2.1 **PROBLEM: less code for checking and moving in _different directions_**  
+#### 1.2.1 PROBLEM: less code for checking and moving in _different directions_  
 
-* trick 1:  dictionary for lambda functions  
+##### trick 1:  dictionary for lambda functions  
 ```
 state2func = dict({  
     'game': game,  
@@ -36,7 +36,7 @@ moves['up'] = lambda field: (moves['left'](field.T)).T
 moves['down'] = lambda field: (moves['right'](field.T)).T
 ```   
   
-* trick 2:  define matrix 'transpose' and 'inverse'(horizontally) operation, the combination of which is equivalent to four direction operations. And thus I use numpy array for convinience.  
+##### trick 2:  define matrix 'transpose' and 'inverse'(horizontally) operation, the combination of which is equivalent to four direction operations. And thus I use numpy array for convinience.  
 ```
 def invert(field):  
     return np.array([row[::-1] for row in field])  
@@ -44,12 +44,11 @@ def transpose(field):
     return field.T  
 ```  
 
-1.2.2 **Other tricks**   
+#### 1.2.2 Other tricks   
 
-* zip (in-built)  
+* **zip** (in-built)  
 
 find a one-to-one correspondence between elements in different lists  
-
 l1: e11(key1) e12(key2) e13(key3)  
 l2: e21(val1) e22(val2) e23(val3)  
 
@@ -59,7 +58,7 @@ l2: e21(val1) e22(val2) e23(val3)
 
 `ch2action = dict(zip(chs, actions * 2))`  
 
-* curse (import curses): screen input and output control, equal to curse in C    
+* **curse** (import curses): screen input and output control, equal to curse in C    
 
 `curses.wapper(main)` means use a standard screen `stdscr` as an input of the main func.
 ```
@@ -68,11 +67,12 @@ stdscr.getch() # get char
 stdscr.addstr(string) # show string
 ```  
 
-* ord (in-built)  
+* **ord** (in-built)  
 
 `ord(ch)` : getting ascii code for a char  
 
 * **choice**  
+
 `choice(list)` : choose one item randomly  
 eg: 
 ```
@@ -80,10 +80,12 @@ eg:
 ```  
 
 * **any**   
+
 `any(list)` : logic any for a list of True or False
 eg: `any(any(item >= self.win_num for item in row) for row in self.field)`  
 
 * **format**  
+
 eg: `'strleft{:^5}strright'.format(num)` where `^` means centered(align), `5` means width  
 
 syntax:  
