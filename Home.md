@@ -4,20 +4,19 @@ Welcome to the ‘games’ wiki!
 * I will list some interesting python _tricks_
 
 ## 1. 2048.py
-### what is it
-what is 2048?  see [2048 wikipedia](https://en.wikipedia.org/wiki/2048)  
-env:  linux, python >=2  
-import:  curses, numpy, random  
-command:  `$ python 2048.py`  
-guidance:  [shiyanlou - a 2048 game by python in 200 lines](https://www.shiyanlou.com/courses/368/labs/1172/document)  
-actions:  ['left','right','up','down','restart','exit']  
-states:  ['game','win','lose','init','exit']  
-state diagram:  
+### 1.1 What is it?
+* what is 2048? A simple game see [2048 wikipedia](https://en.wikipedia.org/wiki/2048)  
+* actions:  `['left','right','up','down','restart','exit']`  
+* states:  `['game','win','lose','init','exit']`  
+* env:  linux, python >=2.7  
+* import:  curses, numpy, random  
+* command:  `$ python 2048.py`  
+* guidance:  [shiyanlou - a 2048 game by python in 200 lines](https://www.shiyanlou.com/courses/368/labs/1172/document)  
+* state diagram:  
 ![2048 state diagram](https://dn-anything-about-doc.qbox.me/document-uid8834labid1172timestamp1468333673772.png/wm)  
 
-
-### interests and tricks
-**PROBLEM: less code for checking and moving in _different directions_**
+### 1.2 Interests and tricks
+1.2.1 **PROBLEM: less code for checking and moving in _different directions_**
 * trick 1:  dictionary for lambda functions  
 ```
 state2func = dict({  
@@ -25,13 +24,16 @@ state2func = dict({
     'win' : lambda: not_game('win'),  
     'lose': lambda: not_game('lose'),  
     'init': init  
-})```  
+})
+```  
 ```
 moves = {}  
 moves['left'] = lambda field: np.array([move_left(row) for row in field])  
 moves['right'] = lambda field: invert(moves['left'](invert(field)))  
 moves['up'] = lambda field: (moves['left'](field.T)).T  
-moves['down'] = lambda field: (moves['right'](field.T)).T```   
+moves['down'] = lambda field: (moves['right'](field.T)).T
+```   
+
 * trick 2:  define matrix 'transpose' and 'inverse'(horizontally) operation, the combination of which is equivalent to four direction operations. And thus I use numpy array for convinience.  
 ```
 def invert(field):  
@@ -40,7 +42,7 @@ def transpose(field):
     return field.T  
 ```  
 
-**Other tricks**  
+1.2.2 **Other tricks**  
 * zip (in-built): find one-to-one correspondance between elements in different list  
 
 l1: e11(key1) e12(key2) e13(key3)  
@@ -54,24 +56,31 @@ l2: e21(val1) e22(val2) e23(val3)
 
 * curse (import curses): screen input and output control, equal to curse in C    
 `curses.wapper(main) means use a standard screen `stdscr` as an input of the main func.
-```stdscr.clear() # clear the screen
+```
+stdscr.clear() # clear the screen
 stdscr.getch() # get char
-stdscr.addstr(string) # show string```  
+stdscr.addstr(string) # show string
+```  
 
-* 
 * `ord(ch)` : getting ascii code for a char  
+
 * **choice**
 `choice(list)` : choose one item randomly  
 eg: 
 ```
-(i, j) = choice([(i, j) for i in range(self.width) for j in range(self.width) if (self.field[i][j] == 0)])```  
+(i, j) = choice([(i, j) for i in range(self.width) for j in range(self.width) if (self.field[i][j] == 0)])
+```  
+
 * **any**  
 `any(list)` : logic any for a list of True or False
 eg: `any(any(item >= self.win_num for item in row) for row in self.field)`  
+
 * **format**:  
 eg: `'strleft{:^5}strright'.format(num)` where `^` means centered(align), `5` means width  
+
 syntax:  
-```format_spec     ::=  [[fill]align][sign][#][0][width][grouping_option][.precision][type]
+```
+format_spec     ::=  [[fill]align][sign][#][0][width][grouping_option][.precision][type]
 fill            ::=  <any character>
 align           ::=  "<" | ">" | "=" | "^"
 sign            ::=  "+" | "-" | " "
@@ -81,19 +90,22 @@ precision       ::=  integer
 type            ::=  "b" | "c" | "d" | "e" | "E" | "f" | "F" | "g" | "G" | "n" | "o" | "s" | "x" | "X" | "%"
 ```  
 eg: 
-```[in]:
+```
+[in]:
 for align, text in zip('<^>', ['left', 'center', 'right']):
-     '{0:{fill}{align}16}'.format(text, fill=align, align=align)
+    '{0:{fill}{align}16}'.format(text, fill=align, align=align)
 [out]:
 'left<<<<<<<<<<<<'
 '^^^^^center^^^^^'
 '>>>>>>>>>>>right'
 ```  
 eg:  
-```[in]:
+```
+[in]:
 'left{name:=>10}right{year:?<+10,}'.format(**dict({'name':'dabao','year':30000}))
 [out]:
-'left=====dabaoright+30,000???'```
+'left=====dabaoright+30,000???'
+```
 
 
 
