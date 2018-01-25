@@ -71,8 +71,7 @@ eg1:
 [(1, 3), (2, 4)]
 ```    
 
-eg2:  
-`zip` inverse funcion (similar to tranpositation)
+eg2: `zip` inverse funcion (similar to tranpositation)
 ```
 >>> zipped = zip([1,2],[3,4])
 >>> zipped
@@ -81,7 +80,7 @@ eg2:
 [(1, 2), (3, 4)]
 ```  
 
-eg3:  `zip(*[iter(s)]*n)` -- One interesting usage, to repeat the _same_ iterator `n` times.  
+eg3: `zip(*[iter(s)]*n)` -- One interesting usage, to repeat the _same_ iterator `n` times.  
 ```
 >>> zipped = zip([1,2],[3,4])
 >>> zipped
@@ -93,8 +92,7 @@ eg3:  `zip(*[iter(s)]*n)` -- One interesting usage, to repeat the _same_ iterato
 [(1, 1, 1)]
 ```  
 
-eg4:  
-`ch2action = dict(zip(chs, actions * 2))`  
+eg4: `ch2action = dict(zip(chs, actions * 2))`  
 
 * **curse** (import curses): screen input and output control, equal to curse in C    
 
